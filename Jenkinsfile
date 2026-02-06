@@ -10,7 +10,7 @@ pipeline {
     stage ('Build') {
       steps {
         script {
-          sh "docker build -t bibekdec2022/dev"
+          sh "docker build -t bibekdec2022/dev ."
         }
       }
     }
