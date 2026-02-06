@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🔥 Dynamic Web Lab</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(270deg, #ff512f, #dd2476, #1fa2ff);
+      background-size: 600% 600%;
+      animation: gradientBG 10s ease infinite;
+      color: white;
+      text-align: center;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 3em;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .card {
+      background: rgba(0,0,0,0.4);
+      margin: 30px auto;
+      padding: 20px;
+      width: 80%;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background: #00ffcc;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffcc00;
+      transform: scale(1.1);
+    }
+
+    .log {
+      margin-top: 20px;
+      font-family: monospace;
+      max-height: 200px;
+      overflow-y: auto;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🚀 NGINX Web Lab</h1>
+
+<div class="card">
+  <p>Heavy, colorful, animated test page</p>
+  <button onclick="generateLoad()">Generate Load</button>
+  <div class="log" id="log"></div>
+</div>
+
+<script>
+  function generateLoad() {
+    const log = document.getElementById("log");
+    for (let i = 0; i < 200; i++) {
+      const div = document.createElement("div");
+      div.innerText = "Log entry " + Math.random().toString(36).substring(2);
+      log.appendChild(div);
+    }
+    log.scrollTop = log.scrollHeight;
+  }
+
+  setInterval(() => {
+    document.title = "Load " + Math.floor(Math.random() * 1000);
+  }, 500);
+</script>
+
+</body>
+</html>
